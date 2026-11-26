@@ -189,7 +189,7 @@ function handleSubmit() {
 .error {
   min-height: 1.4em;
   font-size: var(--text-sm);
-  color: var(--color-accent);
+  color: var(--color-danger);
 }
 
 .fallback {

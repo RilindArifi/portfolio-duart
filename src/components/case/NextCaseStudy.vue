@@ -32,8 +32,7 @@ defineProps({
   margin-top: var(--space-7);
 }
 
-.next--cream,
-.next--orange {
+.next--cream {
   background: var(--color-tint-cream);
 }
 

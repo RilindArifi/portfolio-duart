@@ -1,7 +1,9 @@
 <script setup>
 import PhotoGrid from '@/components/about/PhotoGrid.vue'
+import TimelineList from '@/components/home/TimelineList.vue'
 import { aboutHeadline, aboutParagraph, aboutInterests } from '@/data/about.js'
 import { photoSections } from '@/data/photos.js'
+import { experience } from '@/data/experience.js'
 </script>
 
 <template>
@@ -17,6 +19,11 @@ import { photoSections } from '@/data/photos.js'
       <img class="photo-default" src="/images/about-photo.webp" alt="Duart Kasapolli" />
       <img class="photo-hover" src="/images/about-photo-hover.webp" alt="Duart Kasapolli" />
     </div>
+  </section>
+
+  <section class="about-experience">
+    <span class="label t-label">Experience</span>
+    <TimelineList :experience="experience" />
   </section>
 
   <PhotoGrid
@@ -88,6 +95,16 @@ import { photoSections } from '@/data/photos.js'
 
 .intro-photo:hover .photo-hover {
   opacity: 1;
+}
+
+/* Same rhythm as the photo sections below it. */
+.about-experience {
+  margin-top: var(--space-7);
+}
+
+.about-experience .label {
+  display: block;
+  margin-bottom: var(--space-4);
 }
 
 @media (max-width: 900px) {
