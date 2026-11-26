@@ -10,22 +10,28 @@ defineProps({
 </script>
 
 <template>
-  <div class="project-grid">
-    <ProjectCard v-for="project in projects" :key="project.title" :project="project" />
-  </div>
+  <section class="project-grid">
+    <ProjectCard
+      v-for="project in projects"
+      :key="project.title"
+      :project="project"
+    />
+  </section>
 </template>
 
 <style scoped>
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4) var(--container-pad);
-  margin-top: var(--space-6);
+  gap: var(--space-7) var(--space-5);
+  margin-top: var(--space-7);
 }
 
 @media (max-width: 768px) {
   .project-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
   }
 }
 </style>

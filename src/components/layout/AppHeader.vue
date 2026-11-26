@@ -31,8 +31,8 @@ watch(() => route.fullPath, closeMenu)
         </span>
       </RouterLink>
       <nav class="header-nav">
-        <RouterLink to="/" :class="{ 'router-link-active': isWorkActive }">Work</RouterLink>
         <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/" :class="{ 'router-link-active': isWorkActive }">Work</RouterLink>
         <a href="/Duart_CV.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
       <div class="header-actions">
@@ -52,8 +52,8 @@ watch(() => route.fullPath, closeMenu)
     </div>
     <div class="mobile-nav-wrap" :class="{ 'is-open': isMenuOpen }">
       <nav class="mobile-nav">
-        <RouterLink to="/" :class="{ 'router-link-active': isWorkActive }">Work</RouterLink>
         <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/" :class="{ 'router-link-active': isWorkActive }">Work</RouterLink>
         <a href="/Duart_CV.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
     </div>
@@ -64,24 +64,27 @@ watch(() => route.fullPath, closeMenu)
 .app-header {
   position: relative;
   background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .header-inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  min-height: 65px;
+  min-height: 72px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: var(--space-2) var(--container-pad);
+  padding: var(--space-3) var(--container-pad);
 }
 
 .identity {
   display: flex;
   align-items: center;
-  font-family: var(--font-mono);
   justify-self: start;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  line-height: 1;
 }
 
 .identity-text {
@@ -90,44 +93,44 @@ watch(() => route.fullPath, closeMenu)
 }
 
 .name {
-  font-size: 15px;
-  text-transform: uppercase;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  color: var(--color-ink);
 }
 
 .role {
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  text-transform: uppercase;
+  color: var(--color-text-muted);
   transition: color 0.25s ease;
 }
 
 .identity:hover .role {
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 }
 
 .role::before {
-  content: '•';
+  content: '·';
   margin: 0 var(--space-2);
   color: var(--color-text-muted);
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
 }
 
 .header-nav {
   display: flex;
   align-items: center;
   justify-self: center;
-  gap: 32px;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 15px;
+  gap: var(--space-5);
+  font-size: var(--text-sm);
   line-height: 1;
+}
+
+.header-nav a {
+  color: var(--color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.header-nav a:hover {
+  color: var(--color-text-primary);
+}
+
+.header-nav a.router-link-active {
+  color: var(--color-ink);
 }
 
 .header-actions {
@@ -158,10 +161,6 @@ watch(() => route.fullPath, closeMenu)
     background 0.15s ease;
 }
 
-.menu-toggle:hover .menu-toggle-bar {
-  background: var(--color-accent);
-}
-
 .menu-toggle.is-open .menu-toggle-bar:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -178,59 +177,32 @@ watch(() => route.fullPath, closeMenu)
   display: none;
 }
 
-.header-nav a {
-  color: var(--color-text-secondary);
-  transition: color 0.15s ease;
-}
-
-.header-nav a:hover {
-  color: var(--color-accent-hover);
-}
-
-.header-nav a.router-link-active {
-  color: var(--color-accent);
-}
-
-/* Tablet: keep the full nav inline, but let the identity size to its content
-   instead of being squeezed by the symmetric 1fr auto 1fr columns. */
+/* Tablet: let the identity size to its content instead of being squeezed by
+   the symmetric 1fr auto 1fr columns. */
 @media (min-width: 641px) and (max-width: 900px) {
   .header-inner {
     grid-template-columns: auto 1fr auto;
     gap: var(--space-3);
   }
 
-  .name,
-  .role,
   .header-nav {
-    font-size: 13px;
-  }
-
-  .header-nav {
-    gap: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .identity-text {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .role {
-    font-size: 15px;
-    font-weight: 400;
-    color: #32404f95;
-  }
-
-  .role::before {
-    content: none;
+    gap: var(--space-4);
   }
 }
 
 @media (max-width: 640px) {
   .header-inner {
     grid-template-columns: 1fr auto;
+  }
+
+  .identity-text {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .role::before {
+    content: none;
   }
 
   .header-nav {
@@ -265,9 +237,7 @@ watch(() => route.fullPath, closeMenu)
     flex-direction: column;
     gap: var(--space-4);
     padding: 0 var(--container-pad);
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    font-size: 15px;
+    font-size: var(--text-body);
   }
 
   .mobile-nav-wrap.is-open .mobile-nav {
@@ -279,12 +249,9 @@ watch(() => route.fullPath, closeMenu)
     transition: color 0.15s ease;
   }
 
-  .mobile-nav a:hover {
-    color: var(--color-accent-hover);
-  }
-
+  .mobile-nav a:hover,
   .mobile-nav a.router-link-active {
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
 }
 </style>

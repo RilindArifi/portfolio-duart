@@ -1,7 +1,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import TimelineList from './TimelineList.vue'
+import BaseButton from '@/components/ui/BaseButton.vue'
 import { experience } from '@/data/experience.js'
+import { BOOK_A_CALL_URL } from '@/data/links.js'
 
 const words = ['clarity', 'design']
 const typedWord = ref('')
@@ -46,23 +48,15 @@ onUnmounted(() => clearTimeout(timeoutId))
 <template>
   <section class="hero">
     <div class="hero-copy">
-      <h1 class="headline">
-        I'm Duart, a product designer who turns
-        <br class="wide-break" />
-        complexity into
-        <br class="type-break" />
+      <h1 class="headline t-serif">
+        I'm Duart, a product designer who turns complexity into
         <span class="typewriter"
           >{{ typedWord }}<span v-show="showPeriod">.</span><span class="cursor"></span
         ></span>
       </h1>
-      <a
-        class="book-call-btn"
-        href="https://cal.com/duart-kasapolli-design/30min"
-        target="_blank"
-        rel="noopener"
-      >
+      <BaseButton variant="solid" size="sm" :href="BOOK_A_CALL_URL" external>
         Book a call
-      </a>
+      </BaseButton>
     </div>
     <TimelineList :experience="experience" />
   </section>
@@ -71,79 +65,35 @@ onUnmounted(() => clearTimeout(timeoutId))
 <style scoped>
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-6);
   align-items: start;
-  /* Matches the reference's 26vh hero offset, minus .app-main's own top padding. */
-  margin-top: calc(26vh - var(--space-6));
+  padding-top: var(--space-8);
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .headline {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.55vw, 2.5rem);
-  line-height: 1.25;
-  font-weight: 400;
-}
-
-.book-call-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: var(--color-accent);
-  color: #fff;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  transition: background 0.15s ease;
-}
-
-.book-call-btn:hover {
-  background: var(--color-accent-hover);
-}
-
-.wide-break {
-  display: none;
-}
-
-/* The typed word only drops to its own line on phones. */
-.type-break {
-  display: none;
-}
-
-/* Only wide enough here for the designed two-line break after "turns". */
-@media (min-width: 1440px) {
-  .wide-break {
-    display: block;
-  }
-}
-
-@media (max-width: 640px) {
-  .type-break {
-    display: block;
-  }
+  font-size: var(--text-display);
+  line-height: 1.16;
+  max-width: 13em;
 }
 
 .typewriter {
-  font-style: italic;
   color: var(--color-accent);
 }
 
 .cursor {
   display: inline-block;
   width: 2px;
-  height: 0.85em;
-  margin-left: 2px;
-  vertical-align: -0.1em;
+  height: 0.8em;
+  margin-left: 3px;
+  vertical-align: -0.06em;
   background: var(--color-accent);
   animation: blink 0.8s step-end infinite;
 }
@@ -158,17 +108,15 @@ onUnmounted(() => clearTimeout(timeoutId))
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
     gap: var(--space-6);
-    margin-top: 56px;
+    padding-top: var(--space-5);
   }
 
   .headline {
-    font-size: 2.75rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    max-width: none;
   }
 }
 </style>

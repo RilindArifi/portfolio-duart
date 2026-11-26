@@ -1,0 +1,5 @@
+export const BOOK_A_CALL_URL = 'https://cal.com/duart-kasapolli-design/30min'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/duartkasapollii/'
+export const DRIBBBLE_URL = 'https://dribbble.com'
+export const EMAIL_URL = 'mailto:kasapolliduart@gmail.com'
+export const RESUME_URL = '/Duart_CV.pdf'

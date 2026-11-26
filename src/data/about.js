@@ -1,8 +1,5 @@
-export const aboutHeadingLines = [
-  "I'm a designer, founder,",
-  '& gamer — building things',
-  'that actually matter.',
-]
+export const aboutHeadline =
+  "I'm a designer, founder, & gamer — building things that actually matter."
 
 export const aboutParagraph =
   "I've spent the last few years shaping products end to end — from " +

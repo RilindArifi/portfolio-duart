@@ -1,22 +1,37 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { projects } from '@/data/projects.js'
-import { caseStudySections, sectionCopy } from '@/data/caseStudy.js'
+import CaseSection from '@/components/case/CaseSection.vue'
+import NextCaseStudy from '@/components/case/NextCaseStudy.vue'
+import MediaPlaceholder from '@/components/ui/MediaPlaceholder.vue'
+import SectionLabel from '@/components/ui/SectionLabel.vue'
+import { getCaseStudy } from '@/data/caseStudies/index.js'
 
 const route = useRoute()
-const project = computed(() => projects.find((p) => p.slug === route.params.slug))
+const study = computed(() => getCaseStudy(route.params.slug))
+const nextStudy = computed(() => (study.value?.next ? getCaseStudy(study.value.next) : null))
 
-const activeSection = ref(caseStudySections[0].id)
+const activeSection = ref(null)
 let observer
+const visibleIds = new Set()
 
 function observeSections() {
   observer?.disconnect()
+  visibleIds.clear()
+  activeSection.value = study.value?.sections[0]?.id ?? null
+  if (!study.value) return
+
   observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) activeSection.value = entry.target.id
+        if (entry.isIntersecting) visibleIds.add(entry.target.id)
+        else visibleIds.delete(entry.target.id)
       })
+
+      // Several sections can sit in the band at once; the one highest in the
+      // document is the one being read.
+      const topmost = study.value?.sections.find((section) => visibleIds.has(section.id))
+      if (topmost) activeSection.value = topmost.id
     },
     { rootMargin: '-96px 0px -70% 0px', threshold: 0 },
   )
@@ -29,13 +44,12 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <div v-if="project" class="project-detail">
-    <div class="detail-layout">
+  <article v-if="study" class="case-study">
+    <div class="layout">
       <aside class="toc">
-        <RouterLink to="/" class="back-link"><span class="back-arrow">←</span> Back</RouterLink>
         <nav>
           <a
-            v-for="section in caseStudySections"
+            v-for="section in study.sections"
             :key="section.id"
             :href="`#${section.id}`"
             :class="{ active: activeSection === section.id }"
@@ -46,179 +60,140 @@ onUnmounted(() => observer?.disconnect())
       </aside>
 
       <div class="content">
-        <p class="meta">{{ project.company }} • {{ project.status }} {{ project.year }}</p>
-        <h1 class="headline">{{ project.tagline }}</h1>
+        <p class="breadcrumb">
+          <RouterLink to="/" class="crumb-link"><span aria-hidden="true">←</span> Work</RouterLink>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">{{ study.title }}</span>
+        </p>
 
-        <div class="hero-image">
-          <img :src="project.image" :alt="project.title" />
-        </div>
+        <MediaPlaceholder
+          class="hero"
+          :kind="study.hero?.kind || 'plain'"
+          :tone="study.hero?.tone || 'grey'"
+          :label="study.hero?.label"
+          :title="study.hero?.title"
+          ratio="16 / 9"
+        />
 
-        <div class="info-grid">
-          <div class="info-col">
-            <span class="label">Role</span>
-            <p>{{ project.role }}</p>
-          </div>
-          <div class="info-col">
-            <span class="label">Timeline</span>
-            <p>{{ project.timeline }}</p>
-          </div>
-          <div class="info-col">
-            <span class="label">Team</span>
-            <p>{{ project.team }}</p>
-          </div>
-          <div class="info-col">
-            <span class="label">Skills</span>
-            <p v-for="skill in project.skills" :key="skill">{{ skill }}</p>
-          </div>
-        </div>
+        <h1 class="headline t-serif">{{ study.headline }}</h1>
 
-        <section
-          v-for="section in caseStudySections"
-          :id="section.id"
-          :key="section.id"
-          class="case-section"
-        >
-          <h2>{{ section.label }}</h2>
-          <p>{{ sectionCopy[section.id](project) }}</p>
-        </section>
+        <dl class="meta">
+          <div v-for="item in study.meta" :key="item.label" class="meta-col">
+            <SectionLabel as="dt">{{ item.label }}</SectionLabel>
+            <dd class="meta-value">{{ item.value }}</dd>
+          </div>
+        </dl>
+
+        <p v-if="study.intro" class="intro">{{ study.intro }}</p>
+
+        <CaseSection v-for="section in study.sections" :key="section.id" :section="section" />
+
+        <NextCaseStudy v-if="nextStudy" :study="nextStudy" />
       </div>
     </div>
-  </div>
+  </article>
 
   <div v-else class="not-found">
-    <p>Project not found.</p>
-    <RouterLink to="/">← Back to work</RouterLink>
+    <p>Case study not found.</p>
+    <RouterLink to="/" class="crumb-link">← Back to work</RouterLink>
   </div>
 </template>
 
 <style scoped>
-.back-link {
-  display: inline-block;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 15px;
-  color: #32404f95;
-  transition: color 0.15s ease;
-}
-
-.back-link:hover {
-  color: var(--color-accent);
-}
-
-.back-arrow {
-  display: inline-block;
-  margin-right: var(--space-2);
-}
-
-.detail-layout {
+.layout {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: minmax(150px, 190px) minmax(0, var(--measure-case));
   gap: var(--space-6);
-  margin-top: 0;
-  padding-right: var(--space-7);
+  justify-content: center;
+  padding-top: var(--space-5);
 }
 
 .toc {
   position: sticky;
-  top: var(--space-6);
+  top: var(--space-5);
   align-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  padding-top: calc(var(--space-7) + var(--space-2));
 }
 
 .toc nav {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.2;
 }
 
 .toc a {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  color: #32404f95;
+  color: var(--color-text-muted);
   transition: color 0.15s ease;
 }
 
 .toc a:hover {
-  color: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
 .toc a.active {
-  color: #32404f;
-  font-weight: 400;
+  color: var(--color-ink);
 }
 
-.meta {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 15px;
-  color: #32404f95;
+.content {
+  min-width: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.crumb-link {
+  color: var(--color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.crumb-link:hover {
+  color: var(--color-ink);
+}
+
+.crumb-current {
+  color: var(--color-text-primary);
 }
 
 .headline {
-  font-family: var(--font-serif);
-  font-size: 2.75rem;
-  line-height: 1.1;
-  font-weight: inherit;
-  letter-spacing: -0.02em;
-  color: #32404f;
-  margin-top: var(--space-3);
-}
-
-.hero-image {
+  font-size: var(--text-h1);
   margin-top: var(--space-5);
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  max-width: 18em;
 }
 
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.intro {
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: var(--measure-prose);
+  margin-bottom: var(--space-6);
 }
 
-.info-grid {
+.meta {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
-  margin-top: var(--space-6);
+  margin: var(--space-5) 0 var(--space-6);
 }
 
-.info-col .label {
-  display: block;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 15px;
-  color: #32404f95;
-  margin-bottom: var(--space-2);
+.meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.info-col p {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  color: #32404f95;
-}
-
-.case-section {
-  max-width: 700px;
-  margin-top: var(--space-7);
-  scroll-margin-top: var(--space-6);
-}
-
-.case-section h2 {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 400;
-  margin-bottom: var(--space-3);
-}
-
-.case-section p {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.7;
-  color: #32404f95;
+.meta-value {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
 }
 
 .not-found {
@@ -226,45 +201,25 @@ onUnmounted(() => observer?.disconnect())
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
+  padding: var(--space-8) 0;
+  color: var(--color-text-secondary);
 }
 
-/* .app-main drops its top padding below 768px, so the page needs its own. */
-@media (max-width: 768px) {
-  .project-detail {
-    padding-top: var(--space-5);
-  }
-}
-
-/* Tablet: keep the laptop two-column layout, just tighter. */
-@media (min-width: 641px) and (max-width: 900px) {
-  .detail-layout {
-    grid-template-columns: 150px 1fr;
-    gap: var(--space-4);
-    padding-right: 0;
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
   }
 
-  .toc a {
-    font-size: 15px;
+  .toc {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .detail-layout {
+  .meta {
     grid-template-columns: 1fr;
-    padding-right: 0;
-  }
-
-  .toc {
-    position: static;
-    gap: var(--space-3);
-  }
-
-  .toc nav {
-    display: none;
-  }
-
-  .info-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
   }
 }
 </style>

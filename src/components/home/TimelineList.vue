@@ -27,10 +27,11 @@ defineProps({
   display: grid;
   grid-template-columns: auto auto auto;
   justify-content: start;
-  column-gap: var(--space-4);
-  row-gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 15px;
+  column-gap: var(--space-5);
+  row-gap: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1;
+  padding-top: 6px;
 }
 
 .timeline-row {
@@ -47,7 +48,8 @@ defineProps({
 }
 
 .company {
-  color: #32404f;
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
   transition: color 0.15s ease;
 }
 
@@ -62,33 +64,33 @@ defineProps({
 }
 
 /* Tablet and below: stack company over role, like the single-column hero. */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .timeline-list {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+    padding-top: 0;
   }
 
   .timeline-row {
     display: flex;
     flex-direction: row;
     align-items: baseline;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .year {
     flex-shrink: 0;
-    width: 88px;
+    width: 96px;
   }
 
   .details {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
   }
 
   .role {
-    text-align: left;
     white-space: normal;
   }
 }

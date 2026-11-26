@@ -5,112 +5,82 @@ const { isOpen, toggle } = useAskDuart()
 </script>
 
 <template>
-  <button class="chat-toggle" :class="{ 'is-open': isOpen }" aria-label="Open AskDuart" @click="toggle">
-    <span class="chat-toggle-badge">
-      <svg class="chat-toggle-icon" viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"
-        />
-      </svg>
-    </span>
+  <button
+    class="chat-toggle"
+    :class="{ 'is-open': isOpen }"
+    aria-label="Open AskDuart"
+    @click="toggle"
+  >
+    <span class="chat-toggle-plus" aria-hidden="true">+</span>
     <span class="chat-toggle-label">Ask Duart</span>
   </button>
 </template>
 
 <style scoped>
 .chat-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  color: var(--color-accent);
-  transition: color 0.15s ease;
-}
-
-.chat-toggle-label {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-size: 13px;
-  line-height: 1;
-  color: var(--color-text-primary);
-  transition:
-    color 0.15s ease,
-    opacity 0.2s ease;
-}
-
-.chat-toggle-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
   background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1;
   transition:
-    width 0.2s ease,
-    height 0.2s ease,
-    background 0.2s ease;
-}
-
-.chat-toggle-icon {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  transition: width 0.2s ease, height 0.2s ease;
-}
-
-.chat-toggle.is-open .chat-toggle-label {
-  display: none;
-}
-
-.chat-toggle.is-open .chat-toggle-badge {
-  width: 44px;
-  height: 44px;
-  background: rgba(226, 103, 46, 0.12);
-}
-
-.chat-toggle.is-open .chat-toggle-icon {
-  width: 20px;
-  height: 20px;
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .chat-toggle:hover {
-  color: var(--color-accent-hover);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
 }
 
-.chat-toggle:hover .chat-toggle-label {
-  color: var(--color-accent-hover);
+.chat-toggle.is-open {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
+}
+
+.chat-toggle-plus {
+  font-size: var(--text-body);
+  line-height: 1;
+  opacity: 0.6;
 }
 
 @media (max-width: 640px) {
   .chat-toggle {
     position: fixed;
-    right: var(--space-4);
-    bottom: var(--space-4);
-    z-index: 40;
+    right: var(--container-pad);
+    bottom: var(--container-pad);
+    z-index: 300;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    border-color: var(--color-ink);
     color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   }
 
   .chat-toggle-label {
     display: none;
   }
 
-  .chat-toggle-badge,
-  .chat-toggle.is-open .chat-toggle-badge {
-    width: 48px;
-    height: 48px;
-    background: var(--color-accent);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  .chat-toggle-plus {
+    font-size: 1.5rem;
+    opacity: 1;
   }
 
-  .chat-toggle-icon,
-  .chat-toggle.is-open .chat-toggle-icon {
-    width: 22px;
-    height: 22px;
-    color: #fff;
-  }
-
-  .chat-toggle:hover {
-    color: #fff;
+  .chat-toggle.is-open {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 </style>

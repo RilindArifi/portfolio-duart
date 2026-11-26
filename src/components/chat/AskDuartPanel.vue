@@ -36,13 +36,13 @@ function handleChip(text) {
         <span class="panel-title">Ask Duart</span>
         <div class="panel-actions">
           <button class="icon-btn" aria-label="Reset conversation" @click="reset">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 12a9 9 0 1 0 3-6.7" />
               <path d="M3 4v5h5" />
             </svg>
           </button>
           <button class="icon-btn" aria-label="Close AskDuart" @click="close">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="5" x2="19" y2="19" />
               <line x1="19" y1="5" x2="5" y2="19" />
             </svg>
@@ -52,7 +52,7 @@ function handleChip(text) {
 
       <div ref="listEl" class="panel-body" :class="{ 'is-welcome': messages.length === 0 }">
         <div v-if="messages.length === 0" class="welcome">
-          <p class="welcome-heading">Hey, ask away.</p>
+          <p class="welcome-heading t-serif">What would you like to know?</p>
         </div>
 
         <div
@@ -86,24 +86,27 @@ function handleChip(text) {
       </div>
 
       <footer class="panel-footer">
-        <input
-          v-model="inputText"
-          type="text"
-          placeholder="Ask about Duart"
-          :disabled="rateLimited"
-          @keydown.enter="handleSend"
-        />
-        <button
-          class="send-btn"
-          aria-label="Send"
-          :disabled="isLoading || rateLimited || !inputText.trim()"
-          @click="handleSend"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="22" y1="2" x2="11" y2="13" />
-            <polygon points="22 2 15 22 11 13 2 9 22 2" />
-          </svg>
-        </button>
+        <div class="input-row">
+          <input
+            v-model="inputText"
+            type="text"
+            placeholder="Ask about Duart..."
+            :disabled="rateLimited"
+            @keydown.enter.exact.prevent="handleSend"
+          />
+          <button
+            class="send-btn"
+            aria-label="Send"
+            :disabled="isLoading || rateLimited || !inputText.trim()"
+            @click="handleSend"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 19V5" />
+              <path d="m5 12 7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+        <p class="footnote">Answers come from the case studies on this site.</p>
       </footer>
     </aside>
   </Teleport>
@@ -114,14 +117,22 @@ function handleChip(text) {
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: transparent;
+  background: rgba(26, 26, 24, 0.2);
   pointer-events: none;
   opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .askduart-catcher.is-open {
   pointer-events: auto;
   opacity: 1;
+}
+
+/* Above 1280px the shell is pushed aside instead, so no dimming is needed. */
+@media (min-width: 1280px) {
+  .askduart-catcher.is-open {
+    opacity: 0;
+  }
 }
 
 .askduart-panel {
@@ -130,10 +141,10 @@ function handleChip(text) {
   right: 0;
   height: 100vh;
   width: 400px;
-  z-index: 400;
+  z-index: 401;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg);
+  background: var(--color-panel);
   border-left: 1px solid var(--color-border);
   transform: translateX(100%);
   transition: transform 0.35s ease;
@@ -152,21 +163,16 @@ function handleChip(text) {
 }
 
 .panel-header {
-  /* Matches .header-inner's 65px min-height plus the header's 1px border. */
-  height: 66px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--space-4);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .panel-title {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  font-weight: 400;
-  font-size: 15px;
-  color: #32404f;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
 }
 
 .panel-actions {
@@ -181,12 +187,12 @@ function handleChip(text) {
   justify-content: center;
   width: 28px;
   height: 28px;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   transition: color 0.15s ease;
 }
 
 .icon-btn:hover {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .panel-body {
@@ -203,11 +209,8 @@ function handleChip(text) {
 }
 
 .welcome-heading {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-2);
+  font-size: var(--text-h3);
+  margin-bottom: var(--space-3);
 }
 
 .bubble-row {
@@ -225,9 +228,8 @@ function handleChip(text) {
 
 .bubble {
   max-width: 88%;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
 }
 
 .role-user .bubble {
@@ -239,13 +241,12 @@ function handleChip(text) {
 }
 
 .role-assistant .bubble {
-  font-size: 15px;
-  color: #32404f;
+  color: var(--color-text-primary);
 }
 
 .role-system .bubble {
-  color: var(--color-text-secondary);
-  font-size: 13px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
   font-style: italic;
 }
 
@@ -292,7 +293,6 @@ function handleChip(text) {
   border-top: 1px solid var(--color-border);
 }
 
-.bubble-row:first-child + .chips,
 .welcome + .chips {
   border-top: none;
   padding-top: 0;
@@ -305,7 +305,7 @@ function handleChip(text) {
   gap: var(--space-2);
   text-align: left;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.4;
   color: var(--color-text-secondary);
   transition: color 0.15s ease;
@@ -317,29 +317,43 @@ function handleChip(text) {
 }
 
 .chip:hover {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .panel-footer {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.input-row {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-border);
-}
-
-.panel-footer input {
-  flex: 1;
+  padding: 6px 6px 6px var(--space-3);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--color-text-primary);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
 }
 
-.panel-footer input:disabled {
+.input-row:focus-within {
+  border-color: var(--color-border-strong);
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.input-row input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input-row input:disabled {
   opacity: 0.5;
 }
 
@@ -349,15 +363,20 @@ function handleChip(text) {
   justify-content: center;
   width: 32px;
   height: 32px;
-  color: var(--color-accent);
-  transition: color 0.15s ease;
-}
-
-.send-btn:hover:not(:disabled) {
-  color: var(--color-accent-hover);
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: #fff;
+  transition: opacity 0.15s ease;
 }
 
 .send-btn:disabled {
+  opacity: 0.3;
+}
+
+.footnote {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
 </style>

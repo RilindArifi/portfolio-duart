@@ -2,9 +2,9 @@ import { ref } from 'vue'
 import { ASKDUART_API_URL } from '@/config/askduart'
 
 const INITIAL_SUGGESTIONS = [
-  'What are you working on right now?',
-  'Tell me about Pulsewave',
-  "What's the story behind Quietroute?",
+  'What does Duart work on?',
+  'Which case study should I start with?',
+  'How can I get in touch?',
 ]
 
 const isOpen = ref(false)

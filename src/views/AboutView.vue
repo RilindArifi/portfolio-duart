@@ -1,15 +1,13 @@
 <script setup>
 import PhotoGrid from '@/components/about/PhotoGrid.vue'
-import { aboutHeadingLines, aboutParagraph, aboutInterests } from '@/data/about.js'
+import { aboutHeadline, aboutParagraph, aboutInterests } from '@/data/about.js'
 import { photoSections } from '@/data/photos.js'
 </script>
 
 <template>
   <section class="about-intro">
     <div class="intro-text">
-      <h1 class="headline">
-        <span v-for="line in aboutHeadingLines" :key="line">{{ line }}<br /></span>
-      </h1>
+      <h1 class="headline t-serif">{{ aboutHeadline }}</h1>
       <p class="paragraph">{{ aboutParagraph }}</p>
       <ul class="interests">
         <li v-for="interest in aboutInterests" :key="interest">{{ interest }}</li>
@@ -32,14 +30,47 @@ import { photoSections } from '@/data/photos.js'
 <style scoped>
 .about-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
   align-items: start;
+  padding-top: var(--space-8);
+}
+
+.intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.headline {
+  font-size: var(--text-display);
+  line-height: 1.16;
+  max-width: 13em;
+}
+
+.paragraph {
+  max-width: var(--measure-prose);
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.interests {
+  max-width: var(--measure-prose);
+  padding-left: 1.1em;
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.interests li {
+  list-style: disc;
+  line-height: var(--leading-relaxed);
 }
 
 .intro-photo {
   position: relative;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
 
 .intro-photo img {
@@ -59,39 +90,18 @@ import { photoSections } from '@/data/photos.js'
   opacity: 1;
 }
 
-.headline {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  line-height: 1.15;
-  font-weight: 400;
-}
-
-.paragraph {
-  max-width: 600px;
-  margin-top: var(--space-4);
-  font-family: var(--font-sans);
-  line-height: 1.6;
-}
-
-.interests {
-  max-width: 600px;
-  margin-top: var(--space-4);
-  padding-left: 1.25em;
-  font-family: var(--font-sans);
-}
-
-.interests li {
-  list-style: disc;
-  line-height: 1.8;
-}
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .about-intro {
     grid-template-columns: 1fr;
+    padding-top: var(--space-5);
   }
 
   .intro-photo {
     order: -1;
+  }
+
+  .headline {
+    max-width: none;
   }
 }
 </style>
