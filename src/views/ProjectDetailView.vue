@@ -20,6 +20,20 @@ const study = computed(() => getCaseStudy(route.params.slug))
 const locked = computed(() => Boolean(study.value) && !hasAccess(route.params.slug))
 const nextStudy = computed(() => (study.value?.next ? getCaseStudy(study.value.next) : null))
 
+// As plain anchors the contents jump; let the page glide instead. Setting the
+// hash hands the scroll to the router, which already lands on the section's own
+// scroll-margin — except when that hash is already set, and then there is no
+// navigation to react to.
+function goToSection(event, id) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  if (route.hash === `#${id}`) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    return
+  }
+  router.replace({ hash: `#${id}` })
+}
+
 const activeSection = ref(null)
 let observer
 const visibleIds = new Set()
@@ -66,6 +80,7 @@ onUnmounted(() => observer?.disconnect())
             :key="section.id"
             :href="`#${section.id}`"
             :class="{ active: activeSection === section.id }"
+            @click="goToSection($event, section.id)"
           >
             {{ section.label }}
           </a>

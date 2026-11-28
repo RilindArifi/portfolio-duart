@@ -8,6 +8,14 @@ const isWorkActive = computed(
   () => route.name === 'home' || route.name === 'project-detail',
 )
 
+// Work points at the grid. Coming from another page the router scrolls to the
+// hash on arrival; on the home page there may be no navigation to react to —
+// none at all once the hash is already set — so the scroll happens here.
+function goToWork() {
+  if (route.name !== 'home') return
+  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
+}
+
 const isMenuOpen = ref(false)
 
 function toggleMenu() {
@@ -32,7 +40,13 @@ watch(() => route.fullPath, closeMenu)
       </RouterLink>
       <nav class="header-nav">
         <RouterLink to="/about">About</RouterLink>
-        <RouterLink to="/" :class="{ 'router-link-active': isWorkActive }">Work</RouterLink>
+        <RouterLink
+          to="/#work"
+          :class="{ 'router-link-active': isWorkActive }"
+          @click="goToWork"
+        >
+          Work
+        </RouterLink>
         <a href="/Duart_CV.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
       <div class="header-actions">
@@ -53,7 +67,13 @@ watch(() => route.fullPath, closeMenu)
     <div class="mobile-nav-wrap" :class="{ 'is-open': isMenuOpen }">
       <nav class="mobile-nav">
         <RouterLink to="/about">About</RouterLink>
-        <RouterLink to="/" :class="{ 'router-link-active': isWorkActive }">Work</RouterLink>
+        <RouterLink
+          to="/#work"
+          :class="{ 'router-link-active': isWorkActive }"
+          @click="goToWork"
+        >
+          Work
+        </RouterLink>
         <a href="/Duart_CV.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
     </div>
