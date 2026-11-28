@@ -120,11 +120,11 @@ function handleUnlocked() {
 }
 
 .gradient--violet {
-  background: linear-gradient(135deg, #6657e4 0%, #8b7cf0 50%, #a99df5 100%);
+  background: var(--gradient-violet);
 }
 
 .gradient--green {
-  background: linear-gradient(135deg, #2f9e6d 0%, #4fb487 55%, #7ed0a6 100%);
+  background: var(--gradient-green);
 }
 
 .lock-badge {

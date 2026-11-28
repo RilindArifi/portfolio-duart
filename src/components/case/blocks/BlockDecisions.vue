@@ -5,7 +5,7 @@ defineProps({ block: { type: Object, required: true } })
 <template>
   <ol class="decisions">
     <li v-for="(item, index) in block.items" :key="item.title" class="decision">
-      <span class="t-label index">Decision {{ String(index + 1).padStart(2, '0') }}</span>
+      <span class="index">Decision {{ String(index + 1).padStart(2, '0') }}</span>
       <div class="body">
         <h3 class="decision-title">{{ item.title }}</h3>
         <p class="decision-text">{{ item.text }}</p>
@@ -33,7 +33,10 @@ defineProps({ block: { type: Object, required: true } })
 }
 
 .index {
-  padding-top: 3px;
+  font-size: var(--text-label);
+  line-height: 15px;
+  color: var(--color-text-secondary);
+  padding-top: 5px;
 }
 
 .body {

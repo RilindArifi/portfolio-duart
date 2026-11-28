@@ -110,9 +110,11 @@ onUnmounted(() => observer?.disconnect())
           <p v-if="study.intro" class="intro">{{ study.intro }}</p>
 
           <CaseSection v-for="section in study.sections" :key="section.id" :section="section" />
-
-          <NextCaseStudy v-if="nextStudy" :study="nextStudy" />
         </div>
+
+        <!-- The panel runs to the outer edge with the cover, not with the
+             reading column. -->
+        <NextCaseStudy v-if="nextStudy" :study="nextStudy" />
       </div>
     </div>
   </article>
@@ -247,7 +249,7 @@ onUnmounted(() => observer?.disconnect())
 
 .meta-value {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-body);
   line-height: var(--leading-normal);
   color: var(--color-text-secondary);
 }

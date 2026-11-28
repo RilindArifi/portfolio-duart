@@ -40,6 +40,10 @@
   --color-tint-violet-soft: #eceafb;
   --color-tint-green: #2f9e6d;
   --color-tint-green-soft: #e5f2eb;
+  /* The covers and the next-case panel carry the study's accent as a gradient,
+     not as a flat tint. */
+  --gradient-violet: linear-gradient(100deg, #6657e4 0%, #8b7cf0 55%, #a99df5 100%);
+  --gradient-green: linear-gradient(100deg, #2f9e6d 0%, #4fb487 55%, #7ed0a6 100%);
 
   /* ---- type families ---- */
   --font-serif: 'Libre Baskerville', Georgia, serif;

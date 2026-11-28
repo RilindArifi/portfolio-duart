@@ -108,13 +108,15 @@ defineProps({ block: { type: Object, required: true } })
   margin-bottom: 28px;
 }
 
+/* The rule follows the description at the design's 28px, in every card — it is
+   not pushed to the foot, so the shorter cards simply end early and the grid
+   leaves the space under them. */
 .option-outcome {
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--color-text-secondary);
   padding-top: 11px;
   border-top: 1px solid var(--color-hairline);
-  margin-top: auto;
 }
 
 @media (max-width: 768px) {

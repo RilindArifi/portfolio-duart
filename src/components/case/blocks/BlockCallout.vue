@@ -22,7 +22,6 @@ defineProps({ block: { type: Object, required: true } })
 .callout-label {
   font-size: 12px;
   line-height: 15px;
-  text-transform: uppercase;
   color: var(--color-flamingo);
   margin-bottom: 19px;
 }
