@@ -20,19 +20,23 @@ defineProps({
 </template>
 
 <style scoped>
+/* The design's rhythm, measured from the Figma frame: 20px between sections
+   plus 32px above the rule, then 32px from the rule down to the eyebrow. The
+   rule is a border here, so what sits above it is margin and below it padding. */
 .case-section {
-  padding: var(--space-7) 0;
-  border-top: 1px solid var(--color-border);
-  scroll-margin-top: var(--space-6);
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-rule);
+  scroll-margin-top: var(--space-4);
 }
 
 .heading {
   font-size: var(--text-h2);
-  margin-top: var(--space-3);
+  margin-top: 20px;
 }
 
 .lead {
-  margin-top: var(--space-4);
+  margin-top: 20px;
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
   color: var(--color-text-secondary);
@@ -42,13 +46,7 @@ defineProps({
 .blocks {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
-}
-
-@media (max-width: 640px) {
-  .case-section {
-    padding: var(--space-6) 0;
-  }
+  gap: 30px;
+  margin-top: 30px;
 }
 </style>

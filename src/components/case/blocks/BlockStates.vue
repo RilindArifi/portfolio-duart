@@ -11,27 +11,31 @@ defineProps({ block: { type: Object, required: true } })
         <h3 class="state-when">{{ item.when }}</h3>
         <StatusTag>{{ item.state }}</StatusTag>
       </header>
-      <div class="grid-thumb" aria-hidden="true">
+
+      <!-- The wireframe export where there is one; the cells stand in until then. -->
+      <img v-if="item.image" class="wireframe" :src="item.image" alt="" />
+      <div v-else class="grid-thumb" aria-hidden="true">
         <span v-for="n in 18" :key="n" class="cell" :class="{ 'is-filled': n % 3 === 1 }"></span>
       </div>
+
       <p class="state-text">{{ item.text }}</p>
     </li>
   </ul>
 </template>
 
 <style scoped>
+/* Same card as the options above: the design draws them alike. */
 .states {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: 20px;
 }
 
 .state {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
+  padding: 17px 20px 20px;
+  border: 1px solid var(--color-hairline);
   background: var(--color-surface);
 }
 
@@ -39,38 +43,47 @@ defineProps({ block: { type: Object, required: true } })
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  margin-bottom: 12px;
 }
 
 .state-when {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  line-height: 18px;
   color: var(--color-ink);
+}
+
+.wireframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
 }
 
 .grid-thumb {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 4px;
-  padding: var(--space-3);
-  background: var(--color-bg-subtle);
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  background: #f1f2f3;
 }
 
 .cell {
   height: 10px;
-  border-radius: 2px;
-  background: rgba(43, 43, 40, 0.1);
+  border-radius: 3px;
+  background: #e1e4e8;
 }
 
 .cell.is-filled {
-  background: var(--color-tint-violet);
-  opacity: 0.55;
+  background: #b9a6c8;
 }
 
 .state-text {
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 @media (max-width: 768px) {

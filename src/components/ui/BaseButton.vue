@@ -68,7 +68,7 @@ const attrs = computed(() => {
 }
 
 .btn--solid {
-  background: var(--color-ink);
+  background: var(--color-dark);
   color: #fff;
 }
 
@@ -102,7 +102,7 @@ const attrs = computed(() => {
   height: 40px;
   padding: 0;
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  background: var(--color-dark);
   color: #fff;
   flex: none;
 }

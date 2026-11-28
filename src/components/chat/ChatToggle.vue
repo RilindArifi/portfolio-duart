@@ -41,8 +41,8 @@ const { isOpen, toggle } = useAskDuart()
 }
 
 .chat-toggle.is-open {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
+  background: var(--color-dark);
+  border-color: var(--color-dark);
   color: #fff;
 }
 
@@ -63,8 +63,8 @@ const { isOpen, toggle } = useAskDuart()
     padding: 0;
     justify-content: center;
     border-radius: var(--radius-pill);
-    background: var(--color-ink);
-    border-color: var(--color-ink);
+    background: var(--color-dark);
+    border-color: var(--color-dark);
     color: #fff;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   }

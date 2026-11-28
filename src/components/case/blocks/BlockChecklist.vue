@@ -3,13 +3,12 @@ defineProps({ block: { type: Object, required: true } })
 </script>
 
 <template>
-  <ul class="checklist">
+  <ul class="checklist" :class="{ 'checklist--dim': block.dim }">
     <li v-for="item in block.items" :key="item" class="check-row">
-      <span class="tick" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3">
-          <path d="m5 13 5 5L20 7" />
-        </svg>
-      </span>
+      <svg class="tick" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <circle cx="8" cy="8" r="8" fill="var(--color-brand-tint)" />
+        <path d="M5 8.2l2 2 4-4.2" fill="none" stroke="var(--color-brand)" stroke-width="1.5" />
+      </svg>
       <span class="check-text">{{ item }}</span>
     </li>
   </ul>
@@ -19,28 +18,28 @@ defineProps({ block: { type: Object, required: true } })
 .checklist {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
 }
 
 .check-row {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
+  gap: 14px;
+  padding-top: 2px;
   font-size: var(--text-sm);
-  line-height: var(--leading-normal);
+  line-height: 18px;
+  color: var(--color-text-primary);
+}
+
+/* The design dims the list where it reports what research turned up rather
+   than what the team committed to. */
+.checklist--dim .check-row {
   color: var(--color-text-secondary);
 }
 
 .tick {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  border-radius: 3px;
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
   flex: none;
+  margin-top: 1px;
 }
 </style>

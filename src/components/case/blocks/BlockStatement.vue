@@ -10,10 +10,13 @@ defineProps({ block: { type: Object, required: true } })
 </template>
 
 <style scoped>
+/* These read as the design's sub-headings: 45px of air above (15px on top of
+   the 30px block gap) and 20px down to the paragraph. */
 .statement {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 20px;
+  margin-top: 15px;
 }
 
 .headline {

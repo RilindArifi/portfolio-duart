@@ -1,37 +1,40 @@
 <script setup>
-import SectionLabel from '@/components/ui/SectionLabel.vue'
-
 defineProps({ block: { type: Object, required: true } })
 </script>
 
 <template>
   <aside class="callout">
-    <SectionLabel class="callout-label">{{ block.label || 'Key design decision' }}</SectionLabel>
+    <p class="callout-label">{{ block.label || 'Key design decision' }}</p>
     <p class="callout-statement t-serif">{{ block.title }}</p>
     <p v-if="block.text" class="callout-text">{{ block.text }}</p>
   </aside>
 </template>
 
 <style scoped>
+/* The design sets this apart with the accent rule and an accent label, and
+   keeps the statement at body size in the serif rather than enlarging it. */
 .callout {
-  border-left: 2px solid var(--color-accent);
-  padding: var(--space-1) 0 var(--space-1) var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  border-left: 2px solid var(--color-flamingo);
+  padding: 26px 31px 24px;
 }
 
+/* Inter, not the mono label face — the design reserves mono for the logo. */
 .callout-label {
-  color: var(--color-accent);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-flamingo);
+  margin-bottom: 19px;
 }
 
 .callout-statement {
-  font-size: var(--text-h3);
-  line-height: var(--leading-snug);
+  font-size: var(--text-body);
+  line-height: 1.27;
+  font-weight: var(--weight-regular);
+  margin-bottom: 18px;
 }
 
 .callout-text {
-  font-size: var(--text-sm);
+  font-size: var(--text-body);
   line-height: var(--leading-relaxed);
   color: var(--color-text-secondary);
   max-width: var(--measure-prose);

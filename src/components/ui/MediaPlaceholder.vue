@@ -82,7 +82,7 @@ defineProps({
 }
 
 .media-icon--play {
-  background: var(--color-ink);
+  background: var(--color-dark);
   color: #fff;
 }
 

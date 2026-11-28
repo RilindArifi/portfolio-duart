@@ -14,7 +14,16 @@ const router = createRouter({
   ],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    if (to.hash) {
+      // The router works out the position itself, so it skips the target's
+      // scroll-margin-top where a plain anchor jump would honour it. Read it
+      // off the element and pass it as the offset, so a hash lands in the same
+      // place whichever page it was reached from.
+      const el = document.querySelector(to.hash)
+      if (!el) return { top: 0 }
+      const top = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+      return { el: to.hash, top, behavior: 'smooth' }
+    }
     return { top: 0 }
   },
 })

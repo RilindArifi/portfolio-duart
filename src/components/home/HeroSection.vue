@@ -1,8 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import TimelineList from './TimelineList.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import { experience } from '@/data/experience.js'
 import { BOOK_A_CALL_URL } from '@/data/links.js'
 
 const words = ['clarity', 'design']
@@ -58,7 +56,9 @@ onUnmounted(() => clearTimeout(timeoutId))
         Book a call
       </BaseButton>
     </div>
-    <TimelineList :experience="experience" />
+    <div class="hero-visual">
+      <img src="/images/hero-workspace.webp" alt="Duart at his desk, working on a laptop" />
+    </div>
   </section>
 </template>
 
@@ -108,6 +108,27 @@ onUnmounted(() => clearTimeout(timeoutId))
   }
 }
 
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  /* Pulled back up through the hero's top padding so the illustration starts
+     at the top of the content, the way the design has it. */
+  margin-top: calc(var(--space-8) * -1);
+  /* The page background lives on <body>, which paints to the canvas, and a
+     canvas background is not part of the backdrop mix-blend-mode sees. The
+     image needs a painted ancestor to multiply against. */
+  background: var(--color-bg);
+}
+
+/* The render comes on a white card; multiply drops that white into the cream
+   page instead of leaving a visible rectangle. */
+.hero-visual img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -117,6 +138,14 @@ onUnmounted(() => clearTimeout(timeoutId))
 
   .headline {
     max-width: none;
+  }
+
+  .hero-visual {
+    margin-top: 0;
+  }
+
+  .hero-visual img {
+    max-width: 320px;
   }
 }
 </style>

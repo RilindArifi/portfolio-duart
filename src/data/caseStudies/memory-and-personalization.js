@@ -5,10 +5,8 @@ export default {
   accent: 'violet',
   headline: 'Designing an AI that remembers, for a profession built on confidentiality',
   hero: {
-    kind: 'image',
-    tone: 'violet',
-    label: 'Image · Memory & Personalization',
-    title: 'Memory in Nova',
+    src: '/images/memory-and-personalization-cover.svg',
+    alt: 'Memory in Nova: the chat with a remembered-context panel open beside it.',
   },
   meta: [
     { label: 'Role', value: 'Product Designer' },
@@ -48,14 +46,11 @@ export default {
         },
         {
           type: 'media',
-          kind: 'image',
-          tone: 'cream',
-          label: 'The tension',
-          title: 'What lawyers repeat in every chat, and what must never carry over',
-          caption: {
-            lead: 'Illustrative.',
-            text: 'Memory had to help with the left column without ever touching the right one.',
-          },
+          // The export carries the heading, the accent label and the caption
+          // line as outlines, so they read from the alt text rather than being
+          // set a second time underneath it.
+          src: '/images/memory-and-personalization-tension.svg',
+          alt: 'The tension: what lawyers repeat in every chat, and what must never carry over. How you work — repeated in every conversation, safe to remember: senior associate, Norwegian employment law, conclusion first, UK spelling, short paragraphs. What you work on — confidential, must never appear in another matter: client names, deal terms, matter facts, document contents, privileged advice. Illustrative: memory had to help with the left column without ever touching the right one.',
         },
         {
           type: 'statement',
@@ -73,14 +68,10 @@ export default {
       blocks: [
         {
           type: 'media',
-          kind: 'image',
-          tone: 'violet',
-          label: 'Live demo',
-          title: 'Recreated with demo data to protect client confidentiality',
-          caption: {
-            lead: 'In the demo:',
-            text: 'working preferences are remembered with an Undo, client details are never stored, and confidential chat turns memory off.',
-          },
+          // The export carries the live-demo tag at the top and the caption at
+          // the foot as outlines, so neither is set again around it.
+          src: '/images/memory-and-personalization-demo.svg',
+          alt: 'Live demo, recreated with demo data to protect client confidentiality: Nova saves a working preference, shows what it saved and offers an Undo. In the demo, working preferences are remembered with an Undo, client details are never stored, and confidential chat turns memory off.',
         },
       ],
     },
@@ -108,10 +99,8 @@ export default {
         },
         {
           type: 'media',
-          kind: 'image',
-          tone: 'violet',
-          label: 'Image · Chat',
-          title: 'The memory notice under a reply',
+          src: '/images/memory-and-personalization-chat.svg',
+          alt: 'Nova\u2019s chat with memory on: the header shows the memory status and a confidential-chat switch, a notice under the reply states what was saved with Undo and Edit, and the personalization panel on the right holds role, practice area, jurisdictions and answer preferences.',
         },
         {
           type: 'featureGrid',
@@ -145,10 +134,8 @@ export default {
         },
         {
           type: 'media',
-          kind: 'image',
-          tone: 'violet',
-          label: 'Image · Memory manager',
-          title: 'Every memory, in the user’s own words',
+          src: '/images/memory-and-personalization-memory-list.svg',
+          alt: 'The memory manager: twelve items listed as plain sentences under “What Nova remembers”, each with where it was learned and an Edit and a remove control, a Pause memory and Delete all pair in the header, and a line at the foot stating that Nova never remembers client names, matter details or document contents.',
         },
         {
           type: 'featureGrid',
@@ -251,6 +238,7 @@ export default {
             {
               title: 'A · Silent memory',
               tag: 'Rejected',
+              image: '/images/memory-and-personalization-wf-silent.svg',
               text: 'Effortless, until the leak scenario.',
               outcome:
                 'After an unexpected memory appeared, most people wanted memory switched off entirely.',
@@ -258,12 +246,14 @@ export default {
             {
               title: 'B · Ask every time',
               tag: 'Rejected',
+              image: '/images/memory-and-personalization-wf-ask.svg',
               text: 'Safest on paper.',
               outcome: 'Felt like cookie banners. People soon clicked “No” without reading.',
             },
             {
               title: 'C · Visible notices',
               tag: 'Shipped',
+              image: '/images/memory-and-personalization-wf-notices.svg',
               chosen: true,
               text: 'Saves automatically, but always shows what it saved.',
               outcome:

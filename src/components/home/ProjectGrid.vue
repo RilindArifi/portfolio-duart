@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <section class="project-grid">
+  <section id="work" class="project-grid">
     <ProjectCard
       v-for="project in projects"
       :key="project.title"
@@ -25,6 +25,8 @@ defineProps({
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-7) var(--space-5);
   margin-top: var(--space-7);
+  /* Work in the header lands here, with a little air above the first row. */
+  scroll-margin-top: var(--space-5);
 }
 
 @media (max-width: 768px) {
