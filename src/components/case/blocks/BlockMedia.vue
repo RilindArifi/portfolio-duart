@@ -6,7 +6,17 @@ defineProps({ block: { type: Object, required: true } })
 
 <template>
   <figure class="media-block">
+    <!-- `src` means the real export has landed; the placeholder is only for the
+         figures still waiting on one. -->
+    <img
+      v-if="block.src"
+      class="media-image"
+      :src="block.src"
+      :alt="block.alt || block.title"
+      loading="lazy"
+    />
     <MediaPlaceholder
+      v-else
       :kind="block.kind || 'image'"
       :label="block.label"
       :title="block.title"
@@ -25,8 +35,15 @@ defineProps({ block: { type: Object, required: true } })
   margin: 0;
 }
 
+/* The export carries its own proportions, so no aspect-ratio box here. */
+.media-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .caption {
-  margin-top: var(--space-3);
+  margin-top: 20px;
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--color-text-muted);

@@ -12,16 +12,14 @@ defineProps({ block: { type: Object, required: true } })
 </template>
 
 <style scoped>
-.rows {
-  border-top: 1px solid var(--color-border);
-}
-
+/* Each row carries the line above it, so the list opens with one and does not
+   leave a trailing line sitting against the next section's rule. */
 .row {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding: var(--space-4) var(--space-4) var(--space-4) 0;
-  border-bottom: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
 }
 
 .row-title {

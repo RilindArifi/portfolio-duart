@@ -117,7 +117,7 @@ function handleChip(text) {
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: rgba(26, 26, 24, 0.2);
+  background: rgba(50, 64, 79, 0.2);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -365,7 +365,7 @@ function handleChip(text) {
   height: 32px;
   flex: none;
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  background: var(--color-dark);
   color: #fff;
   transition: opacity 0.15s ease;
 }

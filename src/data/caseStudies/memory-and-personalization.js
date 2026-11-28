@@ -5,10 +5,8 @@ export default {
   accent: 'violet',
   headline: 'Designing an AI that remembers, for a profession built on confidentiality',
   hero: {
-    kind: 'image',
-    tone: 'violet',
-    label: 'Image · Memory & Personalization',
-    title: 'Memory in Nova',
+    src: '/images/memory-and-personalization-cover.svg',
+    alt: 'Memory in Nova: the chat with a remembered-context panel open beside it.',
   },
   meta: [
     { label: 'Role', value: 'Product Designer' },

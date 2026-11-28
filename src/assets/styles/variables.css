@@ -1,23 +1,38 @@
 :root {
   /* ---- surfaces ---- */
-  --color-bg: #f5f4f0;
+  --color-bg: #ffffff;
   --color-bg-subtle: #efede8;
   --color-surface: #ffffff;
   --color-panel: #f1f0ec;
   --color-border: #e3e0d9;
   --color-border-strong: #c9c5bc;
 
-  /* ---- ink ---- */
-  --color-ink: #1a1a18;
-  --color-text-primary: #2b2b28;
-  --color-text-secondary: rgba(43, 43, 40, 0.7);
-  --color-text-muted: rgba(43, 43, 40, 0.52);
+  /* ---- ink: the design writes everything in one blue-grey, tiered by alpha ---- */
+  --color-ink: #32404f;
+  --color-text-primary: #32404f;
+  --color-text-secondary: rgba(50, 64, 79, 0.55);
+  --color-text-muted: rgba(50, 64, 79, 0.4);
+  /* The dark fills — solid buttons, the play and arrow circles — are a near-black
+     of their own in the design, a step past the text. */
+  --color-dark: #16191d;
 
   /* ---- accents: the design has no orange, accents are ink ---- */
-  --color-accent: #1a1a18;
-  --color-accent-hover: #000000;
-  --color-accent-soft: rgba(26, 26, 24, 0.08);
+  --color-accent: #32404f;
+  --color-accent-hover: #16191d;
+  --color-accent-soft: rgba(50, 64, 79, 0.08);
   --color-danger: #c2452d;
+  /* Red/Flamingo from the design. The interface carries no orange, but the step
+     markers are drawn in it, so it lives as its own token rather than an accent. */
+  --color-flamingo: #e65f2e;
+  /* The purple the case-study product carries, used by the check marks and by
+     the interface in the exported figures. */
+  --color-brand: #57068c;
+  --color-brand-tint: rgba(87, 6, 140, 0.12);
+
+  /* The design's hairlines: --rule for the lines between sections, --hairline
+     a touch stronger for borders inside components. */
+  --color-rule: rgba(50, 64, 79, 0.1);
+  --color-hairline: rgba(50, 64, 79, 0.12);
 
   /* ---- case study tints ---- */
   --color-tint-cream: #f0ebe3;
@@ -74,6 +89,9 @@
   --container-max: 1456px;
   --container-pad: 48px;
   --measure-case: 820px;
+  /* The cover and the crumb run wider than the column — 1115 against 832 in the
+     design, the same ratio on our 820. */
+  --measure-bleed: 1100px;
   --measure-prose: 68ch;
 }
 
@@ -145,8 +163,8 @@ select {
 }
 
 ::selection {
-  background: rgba(26, 26, 24, 0.12);
-  color: var(--color-accent-hover);
+  background: rgba(50, 64, 79, 0.12);
+  color: var(--color-ink);
 }
 
 /* ---- shared typographic roles ---- */

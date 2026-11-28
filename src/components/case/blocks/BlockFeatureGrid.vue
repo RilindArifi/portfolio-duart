@@ -1,4 +1,6 @@
 <script setup>
+import StepMarker from '@/components/case/StepMarker.vue'
+
 defineProps({ block: { type: Object, required: true } })
 </script>
 
@@ -9,7 +11,7 @@ defineProps({ block: { type: Object, required: true } })
     :style="{ '--cols': block.columns || 3 }"
   >
     <li v-for="item in block.items" :key="item.title" class="feature">
-      <span v-if="block.dots" class="dot" aria-hidden="true"></span>
+      <StepMarker v-if="block.dots" />
       <h3 class="feature-title">{{ item.title }}</h3>
       <p class="feature-text">{{ item.text }}</p>
     </li>
@@ -23,23 +25,26 @@ defineProps({ block: { type: Object, required: true } })
   gap: var(--space-4);
 }
 
+/* Narrower gutters than the plain grid: the design runs the rules close enough
+   that the four steps still read as one band. */
+.has-dots {
+  gap: var(--space-3);
+}
+
 .feature {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
+/* Explicit margins, not a column gap: the design spaces marker-to-title and
+   title-to-body differently. */
 .has-dots .feature {
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-3);
+  gap: 0;
 }
 
-.dot {
-  width: 5px;
-  height: 5px;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  margin-bottom: 2px;
+.has-dots .feature-title {
+  margin-bottom: var(--space-3);
 }
 
 .feature-title {

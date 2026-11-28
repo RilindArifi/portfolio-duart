@@ -1,11 +1,13 @@
 <script setup>
+import StepMarker from '@/components/case/StepMarker.vue'
+
 defineProps({ block: { type: Object, required: true } })
 </script>
 
 <template>
   <ol class="journey" :style="{ '--cols': block.stages.length }">
     <li v-for="stage in block.stages" :key="stage.title" class="stage">
-      <span class="dot" aria-hidden="true"></span>
+      <StepMarker />
       <h3 class="stage-title">{{ stage.title }}</h3>
       <p class="stage-text">{{ stage.text }}</p>
       <p v-if="stage.pain" class="stage-pain">{{ stage.pain }}</p>
@@ -17,7 +19,7 @@ defineProps({ block: { type: Object, required: true } })
 .journey {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -26,17 +28,6 @@ defineProps({ block: { type: Object, required: true } })
 .stage {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  border-top: 1px solid var(--color-border);
-  padding-top: var(--space-3);
-}
-
-.dot {
-  width: 5px;
-  height: 5px;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  margin-bottom: 2px;
 }
 
 .stage-title {
@@ -44,6 +35,7 @@ defineProps({ block: { type: Object, required: true } })
   font-weight: var(--weight-medium);
   color: var(--color-ink);
   line-height: var(--leading-snug);
+  margin-bottom: var(--space-3);
 }
 
 .stage-text {
@@ -52,11 +44,15 @@ defineProps({ block: { type: Object, required: true } })
   color: var(--color-text-muted);
 }
 
+/* The design lines the pain points up across the whole row, whichever stage
+   has the longest description, so they sit at the bottom of the cell with the
+   design's 30px as the minimum gap. */
 .stage-pain {
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-danger);
+  margin-top: auto;
+  padding-top: 30px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-flamingo);
 }
 
 @media (max-width: 900px) {

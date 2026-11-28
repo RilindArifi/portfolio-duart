@@ -29,7 +29,7 @@ defineProps({
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-5);
-  margin-top: var(--space-7);
+  margin-top: var(--space-5);
 }
 
 .next--cream {
@@ -61,7 +61,7 @@ defineProps({
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  background: var(--color-dark);
   color: #fff;
   flex: none;
   transition: transform 0.2s ease;
