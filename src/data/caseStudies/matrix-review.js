@@ -44,10 +44,14 @@ export default {
         },
         {
           type: 'media',
-          src: '/images/matrix-review-before.svg',
-          // The export carries its own heading, legend and caption as outlines, so
-          // the block adds none of them and the alt text has to say all of it.
-          alt: 'Illustrative grid of contracts against questions. A third of the cells are filled in by hand, one is being read now, the rest are still to read: each cell was answered by reading the contract, then copied into the tracker by hand.',
+          kind: 'image',
+          tone: 'cream',
+          label: 'Before Matrix Review',
+          title: 'Every row is a contract. Every column is a question.',
+          caption: {
+            lead: 'Illustrative.',
+            text: 'Each cell was answered by reading the contract, then copied into the tracker by hand. The same questions, hundreds of times.',
+          },
         },
         {
           type: 'statement',
@@ -74,10 +78,15 @@ export default {
       blocks: [
         {
           type: 'media',
-          src: '/images/matrix-review-grid.svg',
-          // Like the figure above, the export is the whole frame — pill, panel and
-          // the caption underneath — so the alt has to carry the words with it.
-          alt: 'The review grid in Nova: documents down the left, questions across the top, each cell holding a verified, flagged or missing answer with the clause it came from. In the live demo: run the review, switch between before and after, and select a cell to see its source. Arrow keys move between cells.',
+          kind: 'image',
+          tone: 'cream',
+          label: 'Image · Matrix Review',
+          title: 'The review grid in Nova',
+          ratio: '16 / 9',
+          caption: {
+            lead: 'The grid.',
+            text: 'Run the review, switch between before and after, and select a cell to see its source.',
+          },
         },
       ],
     },
@@ -119,8 +128,10 @@ export default {
         },
         {
           type: 'media',
-          src: '/images/matrix-review-column-builder.svg',
-          alt: 'The column builder: a question typed into a new column, an answer format picked from Yes/No, date, short text, classification or number, and saved column sets shared through Library beside it.',
+          kind: 'image',
+          tone: 'cream',
+          label: 'Image · Column builder',
+          title: 'New column and saved column sets',
         },
         {
           type: 'featureGrid',
@@ -152,8 +163,10 @@ export default {
         },
         {
           type: 'media',
-          src: '/images/matrix-review-source-panel.svg',
-          alt: 'The review grid for Project Atlas: documents as rows, questions as columns, counts of answered, not-in-document, needs-review and verified cells across the top, and the source panel open at the right with the clause highlighted and Verify or Flag beneath it.',
+          kind: 'image',
+          tone: 'cream',
+          label: 'Image · Review grid',
+          title: 'The grid with the source panel open',
         },
         {
           type: 'featureGrid',
@@ -280,7 +293,6 @@ export default {
             {
               title: 'Bulk chat',
               tag: 'Rejected',
-              image: '/images/matrix-review-wf-bulk-chat.svg',
               text: 'Upload a batch and ask in chat. Familiar, with no new UI to learn.',
               outcome:
                 'Answers disappeared into long text. Nobody could compare documents or export the results.',
@@ -288,7 +300,6 @@ export default {
             {
               title: 'Report per document',
               tag: 'Rejected',
-              image: '/images/matrix-review-wf-report.svg',
               text: 'A structured summary for every document, with the same headings each time.',
               outcome:
                 'Structured, but lawyers still reviewed one document at a time. Reading 300 reports was the original problem again.',
@@ -297,7 +308,6 @@ export default {
               title: 'Review grid',
               tag: 'Chosen',
               chosen: true,
-              image: '/images/matrix-review-wf-grid.svg',
               text: 'Documents as rows, questions as columns, with the source beside the grid.',
               outcome:
                 'Matched the tracker lawyers already used, and made it possible to compare answers across contracts.',
@@ -379,8 +389,10 @@ export default {
         },
         {
           type: 'media',
-          src: '/images/matrix-review-cell-states.svg',
-          alt: 'Four ways a cell can say an answer is not there, side by side: an empty cell, "No", "N/A" — each marked rejected — and the chosen option, which states that the document was searched.',
+          kind: 'image',
+          tone: 'cream',
+          label: 'Image · Cell states',
+          title: 'Four ways to say it is not there',
           caption: {
             lead: "Four ways to say “it isn't there”.",
             text: "“No” reads as a clause that says no, and “N/A” sounds like the question doesn't apply. Only the last option states what was searched.",
@@ -449,19 +461,16 @@ export default {
             {
               when: 'After 10 seconds',
               state: 'First answers',
-              image: '/images/matrix-review-fill-10s.svg',
               text: 'Visible rows fill first, so there is something to review straight away.',
             },
             {
               when: 'After 1 minute',
               state: 'Reviewing',
-              image: '/images/matrix-review-fill-1m.svg',
               text: 'Lawyers verify and flag answers while the rest of the grid is still filling.',
             },
             {
               when: 'Complete',
               state: 'Notified',
-              image: '/images/matrix-review-fill-complete.svg',
               text: 'Nova sends a notification, and a summary points to the cells that need review.',
             },
           ],
