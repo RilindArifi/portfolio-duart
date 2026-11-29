@@ -13,7 +13,6 @@ export const projects = [
     slug: 'memory-and-personalization',
     title: 'Memory & Personalization',
     status: 'Live now',
-    image: '/images/memory-and-personalization-cover.svg',
   },
   {
     slug: 'knowledge-base',

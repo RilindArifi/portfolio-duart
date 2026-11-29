@@ -1,5 +1,8 @@
 node_modules
-dist
+# dist is committed on purpose: the live server deploys by pulling this repo,
+# so anything left out of it never reaches the site. Ignoring it silently drops
+# every newly built file — images, icons — while still updating the ones git
+# already tracks, which looks like the asset is broken rather than missing.
 .DS_Store
 *.local
 
